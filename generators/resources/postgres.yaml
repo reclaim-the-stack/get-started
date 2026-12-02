@@ -117,19 +117,8 @@ spec:
 #   name: {{ .Chart.Name }}%{suffix}
 # spec:
 #   schedule: "0 0 1 * * *" # At 01:00 every day
+#   immediate: true # Take the first backup right away instead of waiting for the schedule
 #   backupOwnerReference: self
-#   cluster:
-#     name: {{ .Chart.Name }}%{suffix}
-#   method: plugin
-#   pluginConfiguration:
-#     name: barman-cloud.cloudnative-pg.io
-# ---
-# CAUTION: Deploy the ObjectStore before deploying the initial backup or it may fail due to missing the plugin.
-# apiVersion: postgresql.cnpg.io/v1
-# kind: Backup
-# metadata:
-#   name: {{ .Chart.Name }}%{suffix}-initial
-# spec:
 #   cluster:
 #     name: {{ .Chart.Name }}%{suffix}
 #   method: plugin
